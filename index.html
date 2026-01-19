@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>el3olahshxbxv</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family: monospace;
+}
+
+.thing{
+  position:absolute;
+  animation: fly 1.5s linear infinite;
+}
+
+@keyframes fly{
+  from{ transform:translateX(-120px) rotate(0deg); }
+  to{ transform:translateX(120vw) rotate(720deg); }
+}
+
+#msg{
+  position:fixed;
+  top:40%;
+  width:100%;
+  text-align:center;
+  font-size:40px;
+  animation: flash 0.15s infinite;
+}
+
+@keyframes flash{
+  0%{color:red;}
+  25%{color:yellow;}
+  50%{color:lime;}
+  75%{color:cyan;}
+  100%{color:magenta;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="msg">🐔 AAAAAAA 🐔</div>
+
+<script>
+// عناصر عبثية
+const things = ["🐶🪽","🐕‍🦺🪽","🐱","🐈","🐔","🌈","💥","🔥","😵"];
+setInterval(()=>{
+  const d=document.createElement("div");
+  d.className="thing";
+  d.innerText=things[Math.floor(Math.random()*things.length)];
+  d.style.top=Math.random()*window.innerHeight+"px";
+  d.style.left="-100px";
+  d.style.fontSize=(30+Math.random()*70)+"px";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),1500);
+},150);
+
+// رسائل
+const msgs=["احا","اقفل","ايه ده","الكلاب بتطير","الفرخة بتصرخ","مش طبيعي"];
+let i=0;
+setInterval(()=>{
+  document.getElementById("msg").innerText=msgs[i%msgs.length];
+  i++;
+},400);
+
+// اهتزاز
+setInterval(()=>{
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200]);
+  }
+},1000);
+
+// صوت مزعج + نطق "احا"
+document.body.addEventListener("click",()=>{
+  // صوت مزعج
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const o=ctx.createOscillator();
+  const g=ctx.createGain();
+  o.type="sawtooth";
+  o.frequency.value=600;
+  g.gain.value=0.25;
+  o.connect(g); g.connect(ctx.destination);
+  o.start();
+  setTimeout(()=>o.stop(),3000);
+
+  // نطق "احا"
+  const u=new SpeechSynthesisUtterance("احا");
+  u.lang="ar-EG";
+  u.rate=0.7;
+  u.pitch=0.5;
+  speechSynthesis.speak(u);
+},{once:true});
+</script>
+
+</body>
+</html>
